@@ -4,13 +4,14 @@ A full-stack blood glucose tracking application built using React, Node.js, Expr
 
 ## Features
 
-### User Authentication
+### 1. User Authentication
 - User registration and login.
 - Password hashing using bcryptjs.
 - JWT-based authentication.
-- Users can access only their own records.
+- Protected routes.
+- Users can access only their own glucose readings.
 
-### Blood Glucose Management
+### 2. Blood Glucose Management
 - Add, view, update, and delete glucose readings.
 - Record up to four readings per day.
 - Four supported time slots:
@@ -23,12 +24,13 @@ A full-stack blood glucose tracking application built using React, Node.js, Expr
 - Duplicate time-slot prevention.
 - Future-date validation.
 
-### Dashboard and Reports
+### 3. Dashboard and Reports
 - View daily glucose readings.
 - View daily reports.
 - View monthly reports.
 - View previous month's report.
-- Display average, highest, and lowest glucose readings.
+- Display average glucose level.
+- Display highest and lowest glucose readings.
 - Display total reading count.
 - Handle empty report states.
 
@@ -67,13 +69,19 @@ Sweety/
 │   ├── .env.example
 │   └── package.json
 ├── screenshots/
+│   ├── login.png
+│   ├── dashboard.png
+│   ├── daily-report.png
+│   ├── Minimum value validation.png
+│   ├── Maximum value validation.png
+│   └── Duplicate time-slot rejection.png
 ├── .gitignore
 └── README.md
 ```
 
 ## Prerequisites
 
-Make sure the following are installed:
+Install the following before running the application:
 
 - Node.js 18 or later
 - npm
@@ -89,7 +97,7 @@ git clone https://github.com/Priya-1234-lab/sweety-glucose-tracker.git
 cd sweety-glucose-tracker
 ```
 
-### 2. Create the PostgreSQL Database
+### 2. Set Up the PostgreSQL Database
 
 Open PostgreSQL or pgAdmin and create the database:
 
@@ -97,9 +105,9 @@ Open PostgreSQL or pgAdmin and create the database:
 CREATE DATABASE sweety_db;
 ```
 
-Run the database schema to create the required tables and constraints.
+Run the database schema file to create the required tables and constraints.
 
-From the project root:
+From the project root, execute:
 
 ```bash
 psql -U postgres -d sweety_db -f server/database/schema.sql
@@ -135,6 +143,8 @@ JWT_SECRET=your_secure_jwt_secret
 
 Replace the database password and JWT secret with your own values.
 
+Do not commit your `.env` file to GitHub.
+
 Start the backend:
 
 ```bash
@@ -162,7 +172,7 @@ cd client
 npm install
 ```
 
-If your frontend uses an API URL environment variable, create a `.env` file inside the `client` folder:
+If the frontend uses an API URL environment variable, create a `.env` file inside the `client` folder:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -174,17 +184,17 @@ Start the frontend:
 npm run dev
 ```
 
-Open the application:
+Open the application in your browser:
 
 ```text
 http://localhost:5173
 ```
 
-## Demo Account
+## Demo Login Credentials
 
-A seed script is provided to create a demo user and sample glucose readings.
+A seed script is provided to create a demo account and insert sample glucose readings.
 
-From the `server` folder, run:
+From the `server` directory, run:
 
 ```bash
 npm run seed
@@ -196,16 +206,21 @@ Alternatively:
 node scripts/seed.js
 ```
 
-Demo login credentials:
+### Demo Account
 
 | Field | Value |
 |---|---|
+| Name | Sweety Demo |
 | Email | demo@sweety.app |
 | Password | SweetyDemo123! |
 
+The seed script creates or updates the demo user and inserts sample readings for the dashboard and reports.
+
+**Important:** Running the seed script again deletes the existing readings belonging to the demo account and inserts the sample readings again. Use it only when you want to reset the demo data.
+
 ## Running Tests
 
-From the `server` folder:
+From the `server` directory:
 
 ```bash
 npm test
@@ -221,6 +236,8 @@ The validation tests cover:
 - Rejecting unsupported time slots.
 
 ## API Endpoints
+
+The backend provides endpoints for authentication and glucose reading management.
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -252,9 +269,16 @@ The application includes:
 - User-specific reading queries.
 - Parameterized SQL queries.
 - Database constraints for valid values and duplicate time slots.
-- Backend validation for reading data.
+- Backend validation for incoming reading data.
 
-For production use, further improvements could include HttpOnly cookie-based authentication, CSRF protection where applicable, rate limiting, HTTPS, and stricter CORS configuration.
+For production use, further improvements could include:
+
+- HttpOnly cookie-based authentication.
+- CSRF protection where applicable.
+- API rate limiting.
+- HTTPS.
+- Stricter CORS configuration.
+- Security monitoring.
 
 ## Screenshots
 
