@@ -1,33 +1,101 @@
 # Sweety – Blood Glucose Tracker
 
-A full-stack glucose tracking application built with React, Node.js, Express and PostgreSQL.
+A full-stack blood glucose tracking application built using React, Node.js, Express and PostgreSQL. It allows users to securely record their daily glucose readings, manage entries and view daily and monthly reports.
 
 ## Features
 
 - User registration and login with bcryptjs password hashing and JWT authentication.
 - Authenticated users can only access their own readings.
 - Create, view, edit and delete glucose readings.
-- Four allowed slots per day: Morning (fasting), After breakfast, After lunch and After dinner.
+- Four allowed slots per day:
+  - Morning (fasting)
+  - After breakfast
+  - After lunch
+  - After dinner
 - Validation for required values, whole numbers from 40–600 mg/dl, future dates, duplicate slots and a maximum of four readings per day.
-- Daily, month-to-date and previous-month reports with highest, lowest, average (one decimal) and count.
+- Daily, month-to-date and previous-month reports.
+- Reports include highest, lowest, average (one decimal) and reading count.
 - Friendly empty state when a report has no readings.
-- Demo seed script and backend validation tests.
+- Demo seed script with sample readings.
+- Backend automated validation tests.
+
+## Technology Stack
+
+**Frontend**
+- React
+- Vite
+- JavaScript
+- CSS
+
+**Backend**
+- Node.js
+- Express.js
+- JWT authentication
+- bcryptjs
+
+**Database**
+- PostgreSQL
+
+**Testing**
+- Node.js built-in test runner
+
+## Project Structure
+
+```text
+Sweety/
+├── client/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── api.js
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   ├── .env.example
+│   └── package.json
+│
+├── server/
+│   ├── database/
+│   │   └── schema.sql
+│   ├── scripts/
+│   │   └── seed.js
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── utils/
+│   │   └── index.js
+│   ├── test/
+│   │   └── validation.test.js
+│   ├── .env.example
+│   └── package.json
+│
+├── screenshots/
+├── .gitignore
+└── README.md
+```
 
 ## Requirements
 
-- Node.js 18 or later and npm.
-- PostgreSQL 14 or later.
-- A PostgreSQL database user with permission to create tables.
+- Node.js 18 or later
+- npm
+- PostgreSQL 14 or later
+- A PostgreSQL database user with permission to create tables
 
-## 1. Database setup
+## 1. Database Setup
 
-Create a database named `sweety_db` in PostgreSQL:
+Create a PostgreSQL database named `sweety_db`.
 
 ```sql
 CREATE DATABASE sweety_db;
 ```
 
-Connect to `sweety_db`, then run the SQL in `server/database/schema.sql`. In `psql`:
+Connect to the database and execute the SQL script located at:
+
+```text
+server/database/schema.sql
+```
+
+Using the PostgreSQL command line:
 
 ```text
 \c sweety_db
@@ -36,99 +104,204 @@ Connect to `sweety_db`, then run the SQL in `server/database/schema.sql`. In `ps
 
 Alternatively, open `schema.sql` in pgAdmin's Query Tool while connected to `sweety_db` and execute it.
 
-## 2. Backend setup
+## 2. Backend Setup
 
-Open a terminal in `server`:
+Open a terminal in the `server` directory.
 
-```bash
-npm install
-```
-
-Copy `.env.example` to `.env` and update `DB_USER`, `DB_PASSWORD`, and `JWT_SECRET`. Use a long random JWT secret (at least 32 characters). Do not commit `.env`.
-
-```bash
-npm run dev
-```
-
-The API runs at `http://localhost:5000`. Check `http://localhost:5000/api/health` for the database health response.
-
-## 3. Frontend setup
-
-Open a second terminal in `client`:
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-Optionally copy `.env.example` to `.env` and set `VITE_API_URL=http://localhost:5000/api`.
+Copy `.env.example` to `.env` and configure the database credentials and JWT secret.
+
+Example environment configuration:
+
+```env
+PORT=5000
+CLIENT_ORIGIN=http://localhost:5173
+
+DB_USER=postgres
+DB_HOST=localhost
+DB_NAME=sweety_db
+DB_PASSWORD=your_postgresql_password
+DB_PORT=5432
+
+JWT_SECRET=your_long_random_secret_at_least_32_characters
+```
+
+Start the backend server:
 
 ```bash
 npm run dev
 ```
 
-Open the Vite URL printed in the terminal, usually `http://localhost:5173`.
+The API runs at:
 
-## 4. Demo account
+```text
+http://localhost:5000
+```
 
-With the backend `.env` configured and the database schema created, run:
+Health check:
+
+```text
+http://localhost:5000/api/health
+```
+
+## 3. Frontend Setup
+
+Open a second terminal in the `client` directory.
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Optionally copy `.env.example` to `.env` and configure:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Open the Vite URL displayed in the terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+## 4. Demo Account and Seed Script
+
+The application includes a seed script that creates a demo user and sample glucose readings.
+
+Ensure that the PostgreSQL database is configured and the backend `.env` file is available.
+
+From the project directory:
 
 ```bash
 cd server
 npm run seed
 ```
 
-The seed script can also be run with:
+Alternatively:
 
 ```bash
 node scripts/seed.js
 ```
 
-Demo credentials:
+**Demo credentials:**
 
 - Email: `demo@sweety.app`
 - Password: `SweetyDemo123!`
 
-Change or remove this demo account before using the application with real personal data. The sample readings are illustrative only.
+The sample readings are illustrative only. Change or remove the demo account before using the application with real personal data.
 
-## 5. Tests
+## 5. Running Tests
 
-From the `server` directory:
+From the `server` directory, execute:
 
 ```bash
 npm test
 ```
 
-The automated Node.js test suite covers valid reading input, missing values, range/whole-number validation, invalid calendar dates and unsupported slots. API/database end-to-end tests should also be performed against a local PostgreSQL instance before submission.
+The automated Node.js test suite covers:
 
-## API overview
+- Valid glucose reading input.
+- Missing glucose values.
+- Values outside the 40–600 mg/dl range.
+- Decimal values.
+- Invalid calendar dates.
+- Unsupported time slots.
 
-All reading routes require `Authorization: Bearer <token>`.
+## 6. API Endpoints
+
+All reading endpoints require authentication using:
+
+```text
+Authorization: Bearer <token>
+```
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| POST | `/api/auth/register` | Create account |
-| POST | `/api/auth/login` | Log in |
-| GET | `/api/health` | API/database health |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | User login |
+| GET | `/api/health` | API and database health |
 | GET | `/api/readings` | List current user's readings |
-| POST | `/api/readings` | Create a reading |
-| PUT | `/api/readings/:id` | Update own reading |
-| DELETE | `/api/readings/:id` | Delete own reading |
-| GET | `/api/readings/reports/summary?date=YYYY-MM-DD` | Daily, month-to-date and previous-month summaries |
+| POST | `/api/readings` | Create a glucose reading |
+| PUT | `/api/readings/:id` | Update a reading |
+| DELETE | `/api/readings/:id` | Delete a reading |
+| GET | `/api/readings/reports/summary?date=YYYY-MM-DD` | Retrieve daily and monthly summaries |
 
-## Validation and security notes
+## 7. Validation and Security
 
-- Passwords are hashed using bcryptjs; plaintext passwords are never stored.
+- Passwords are hashed using bcryptjs.
 - JWT authentication protects reading endpoints.
 - Every reading query is scoped to the authenticated user's ID.
-- PostgreSQL constraints enforce valid slots, glucose range and one reading per user/date/slot.
-- The API validates future dates and the four-per-day limit.
+- PostgreSQL constraints enforce valid time slots, glucose range and one reading per user/date/slot.
+- The API validates future dates and the maximum of four readings per day.
 - SQL statements use parameterized queries.
-- The frontend stores the JWT in local storage for this demo. For a production application, consider secure, HttpOnly cookies, CSRF protections, rate limiting, HTTPS, stricter deployment CORS settings and security monitoring.
-- This app is a record-keeping tool and does not provide medical advice.
+- The frontend stores the JWT in local storage for this demo.
 
-## Assumptions and future improvements
+For production use, additional security improvements could include secure HttpOnly cookies, CSRF protections, rate limiting, HTTPS, stricter CORS settings and security monitoring.
 
-- A day is interpreted using the server's local calendar date. In a deployed multi-time-zone application, each user should have an explicit time zone.
-- The previous-month report always means the entire calendar month before the selected date's month.
-- The daily limit is four readings, with one reading allowed in each defined slot.
-- With more time, I would add pagination, charts, stronger integration tests, accessibility refinements, password reset, rate limiting, deployment automation and secure cookie-based sessions.
+This application is a glucose record-keeping tool and does not provide medical advice.
+
+## 8. Screenshots
+
+### Login Page
+
+![Login Page](screenshots/login.png)
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Daily Report
+
+![Daily Report](screenshots/daily-report.png)
+
+### Minimum Value Validation
+
+![Minimum Value Validation](screenshots/minimum-value-validation.png)
+
+### Maximum Value Validation
+
+![Maximum Value Validation](screenshots/maximum-value-validation.png)
+
+### Duplicate Reading Validation
+
+![Duplicate Reading Validation](screenshots/duplicate-reading-validation.png)
+
+## 9. Assumptions and Future Improvements
+
+### Assumptions
+
+- A day is interpreted using the server's local calendar date.
+- The previous-month report represents the entire calendar month before the selected date's month.
+- A maximum of four readings is allowed per day, with one reading per defined time slot.
+- Glucose values are stored in mg/dl.
+
+### Future Improvements
+
+With more development time, I would like to add:
+
+- Pagination for reading history.
+- Interactive charts and data visualization.
+- More comprehensive API and database integration tests.
+- Password reset functionality.
+- Accessibility improvements.
+- Rate limiting and enhanced security.
+- Deployment automation.
+- Secure cookie-based authentication sessions.
+
+---
+
+**GitHub Repository:**  
+https://github.com/Priya-1234-lab/sweety-glucose-tracker
